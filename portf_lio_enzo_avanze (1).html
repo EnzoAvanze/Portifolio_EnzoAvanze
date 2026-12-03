@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enzo Avanze — Portfólio</title>
+
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuração de tema e utilitários do Tailwind -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            surface: {
+              950: '#060913',
+              900: '#0b1021',
+              800: '#111830',
+              700: '#192342',
+            },
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
+              '50%': { opacity: '0.75', transform: 'scale(1.05)' },
+            },
+          },
+          animation: {
+            floatSlow: 'floatSlow 6s ease-in-out infinite',
+            pulseGlow: 'pulseGlow 8s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Estilo base e animações suaves de revelação */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #060913;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    /* Grade sutil de fundo */
+    .bg-grid-pattern {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+    }
+
+    /* Texto com gradiente azul/ciano/roxo */
+    .text-gradient-brand {
+      background: linear-gradient(120deg, #38bdf8 0%, #22d3ee 42%, #a855f7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Borda com brilho sutil em hover */
+    .card-glow {
+      background: linear-gradient(180deg, rgba(17, 24, 48, 0.85) 0%, rgba(11, 16, 33, 0.92) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+    }
+
+    .card-glow:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.42);
+      box-shadow: 0 20px 45px -15px rgba(14, 165, 233, 0.18),
+                  0 10px 25px -15px rgba(168, 85, 247, 0.18);
+    }
+
+    /* Animação de entrada ao rolar */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Barra de rolagem discreta */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060913;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+
+<body class="bg-surface-950 text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Elementos decorativos de luz ambiente -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-grid-pattern">
+    <div class="animate-pulseGlow absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-sky-500/15 blur-3xl"></div>
+    <div class="animate-pulseGlow absolute top-1/3 right-1/6 h-[28rem] w-[28rem] rounded-full bg-purple-600/15 blur-3xl" style="animation-delay: 2s;"></div>
+    <div class="animate-pulseGlow absolute bottom-10 left-1/3 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl" style="animation-delay: 4s;"></div>
+  </div>
+
+  <!-- =========================================================
+       1. NAVBAR FIXA
+  ========================================================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 border-b border-slate-800/70 bg-surface-950/80 backdrop-blur-xl transition-all duration-300">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Marca / Nome -->
+      <a href="#hero" class="group flex items-center gap-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-400/60">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 via-cyan-400 to-purple-600 text-sm font-bold text-slate-950 shadow-md shadow-cyan-500/20 transition-transform duration-300 group-hover:scale-105">
+          EA
+        </span>
+        <span class="text-base font-semibold tracking-tight text-white">
+          Enzo <span class="text-gradient-brand">Avanze</span>
+        </span>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav aria-label="Navegação principal" class="hidden items-center gap-7 md:flex">
+        <a href="#sobre" class="text-sm font-medium text-slate-300 transition-colors hover:text-cyan-300">Sobre</a>
+        <a href="#projetos" class="text-sm font-medium text-slate-300 transition-colors hover:text-cyan-300">Projetos</a>
+        <a href="#contato" class="text-sm font-medium text-slate-300 transition-colors hover:text-cyan-300">Contato</a>
+      </nav>
+
+      <!-- Botões Rápidos LinkedIn & GitHub (Desktop) -->
+      <div class="hidden items-center gap-2.5 md:flex">
+        <a
+          href="https://www.linkedin.com/in/enzo-avanze-37a43b352/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Acessar LinkedIn de Enzo Avanze"
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-surface-900/90 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-all hover:border-sky-400/60 hover:bg-sky-500/10 hover:text-sky-300"
+        >
+          <!-- Ícone LinkedIn -->
+          <svg class="h-4 w-4 fill-current text-sky-400" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5ZM6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56ZM8.27 18.5V10.13H5.5V18.5H8.27Z" />
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a
+          href="https://github.com/EnzoAvanze"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Acessar GitHub de Enzo Avanze"
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-surface-900/90 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-all hover:border-purple-400/60 hover:bg-purple-500/10 hover:text-purple-300"
+        >
+          <!-- Ícone GitHub -->
+          <svg class="h-4 w-4 fill-current text-purple-400" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <!-- Botão Menu Mobile -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        class="inline-flex items-center justify-center rounded-xl border border-slate-700/80 bg-surface-900 p-2.5 text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-300 md:hidden"
+      >
+        <svg id="menu-icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu Mobile Colapsável -->
+    <div id="mobile-menu" class="hidden border-t border-slate-800/80 bg-surface-950/95 px-4 py-4 backdrop-blur-xl md:hidden">
+      <div class="flex flex-col space-y-2">
+        <a href="#sobre" class="mobile-nav-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-surface-800 hover:text-cyan-300">Sobre</a>
+        <a href="#projetos" class="mobile-nav-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-surface-800 hover:text-cyan-300">Projetos</a>
+        <a href="#contato" class="mobile-nav-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-surface-800 hover:text-cyan-300">Contato</a>
+      </div>
+      <div class="mt-4 grid grid-cols-2 gap-2.5 border-t border-slate-800/80 pt-4">
+        <a
+          href="https://www.linkedin.com/in/enzo-avanze-37a43b352/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 rounded-xl border border-sky-500/30 bg-sky-500/10 px-3 py-2.5 text-xs font-semibold text-sky-300 transition hover:bg-sky-500/20"
+        >
+          <span>LinkedIn</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href="https://github.com/EnzoAvanze"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 rounded-xl border border-purple-500/30 bg-purple-500/10 px-3 py-2.5 text-xs font-semibold text-purple-300 transition hover:bg-purple-500/20"
+        >
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. SEÇÃO HERO
+    ========================================================= -->
+    <section id="hero" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+
+          <!-- Coluna Esquerda: Apresentação e CTAs -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-4 py-1.5 text-xs font-medium text-cyan-300">
+              <span class="relative flex h-2 w-2">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-cyan-400"></span>
+              </span>
+              <span>Olá! Seja bem-vindo ao meu portfólio</span>
+            </div>
+
+            <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Enzo <span class="text-gradient-brand">Avanze</span>
+            </h1>
+
+            <p class="mt-3 text-lg font-semibold text-slate-200 sm:text-xl lg:text-2xl">
+              Desenvolvedor &amp; Criador de Soluções Digitais
+            </p>
+
+            <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg lg:mx-0">
+              Construo aplicações web modernas, interfaces funcionais e códigos limpos com foco em boa experiência do usuário, clareza arquitetural e evolução contínua.
+            </p>
+
+            <!-- Botões de Chamada para Ação -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 lg:justify-start">
+              <a
+                href="#projetos"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 via-cyan-400 to-purple-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:scale-[1.02] hover:shadow-cyan-400/35 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+              >
+                <span>Ver Projetos</span>
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/enzo-avanze-37a43b352/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-400/35 bg-surface-900/90 px-5 py-3.5 text-sm font-semibold text-sky-300 transition-all hover:border-sky-400 hover:bg-sky-500/15"
+              >
+                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5ZM6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56ZM8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+
+              <a
+                href="https://github.com/EnzoAvanze"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 rounded-xl border border-purple-400/35 bg-surface-900/90 px-5 py-3.5 text-sm font-semibold text-purple-300 transition-all hover:border-purple-400 hover:bg-purple-500/15"
+              >
+                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Cartão Visual de Perfil / Status -->
+          <div class="lg:col-span-5">
+            <div class="animate-floatSlow card-glow relative rounded-3xl p-6 sm:p-7">
+              <!-- Faixa superior decorativa -->
+              <div class="mb-6 flex items-center justify-between border-b border-slate-800/80 pb-4">
+                <div class="flex items-center gap-2">
+                  <span class="h-3 w-3 rounded-full bg-rose-500/80"></span>
+                  <span class="h-3 w-3 rounded-full bg-amber-400/80"></span>
+                  <span class="h-3 w-3 rounded-full bg-emerald-400/80"></span>
+                </div>
+                <span class="rounded-lg bg-surface-800 px-2.5 py-1 font-mono text-[11px] text-cyan-300">
+                  enzo-avanze.dev
+                </span>
+              </div>
+
+              <!-- Identidade no Cartão -->
+              <div class="flex items-center gap-4">
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 via-cyan-400 to-purple-600 text-xl font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20">
+                  EA
+                </div>
+                <div class="min-w-0">
+                  <h2 class="truncate text-lg font-bold text-white">Enzo Avanze</h2>
+                  <p class="truncate text-sm text-slate-400">Desenvolvimento Web &amp; Software</p>
+                  <div class="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300 border border-emerald-500/25">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                    <span>Aberto a oportunidades &amp; projetos</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Snippet / Métricas rápidas -->
+              <div class="mt-6 space-y-3 rounded-2xl border border-slate-800/80 bg-surface-950/70 p-4 font-mono text-xs">
+                <div class="flex items-center justify-between text-slate-400">
+                  <span>foco_principal</span>
+                  <span class="text-cyan-300">"Web, UI &amp; Lógica"</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-400">
+                  <span>repositórios</span>
+                  <a href="https://github.com/EnzoAvanze" target="_blank" rel="noopener noreferrer" class="text-purple-300 underline decoration-purple-400/40 underline-offset-4 hover:text-purple-200">
+                    github.com/EnzoAvanze
+                  </a>
+                </div>
+                <div class="flex items-center justify-between text-slate-400">
+                  <span>rede_profissional</span>
+                  <a href="https://www.linkedin.com/in/enzo-avanze-37a43b352/" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline decoration-sky-400/40 underline-offset-4 hover:text-sky-200">
+                    linkedin.com/in/enzo-avanze
+                  </a>
+                </div>
+              </div>
+
+              <!-- Rodapé do Cartão -->
+              <div class="mt-5 flex items-center justify-between text-xs text-slate-400">
+                <span>Brasil • PT-BR</span>
+                <a href="#contato" class="font-semibold text-cyan-300 transition hover:text-cyan-200">
+                  Entrar em contato →
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. SEÇÃO SOBRE
+    ========================================================= -->
+    <section id="sobre" class="py-16 sm:py-24 border-t border-slate-800/60">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl">
+          <span class="text-xs font-semibold uppercase tracking-widest text-cyan-400">Sobre Mim</span>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Transformando ideias em <span class="text-gradient-brand">experiências digitais</span>
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+            Sou <strong class="font-semibold text-white">Enzo Avanze</strong> e desenvolvo projetos focados em código claro, funcionalidade e boa experiência de uso.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SEÇÃO DE PROJETOS
+    ========================================================= -->
+    <section id="projetos" class="py-16 sm:py-24 border-t border-slate-800/60">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div class="max-w-2xl">
+            <span class="text-xs font-semibold uppercase tracking-widest text-purple-400">Portfólio</span>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Projetos em <span class="text-gradient-brand">Destaque</span>
+            </h2>
+            <p class="mt-3 text-base text-slate-400">
+              Seleção de aplicações e estruturas exemplares criadas para demonstrar organização de código, interface e funcionalidade.
+            </p>
+          </div>
+
+          <a
+            href="https://github.com/EnzoAvanze"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 self-start rounded-xl border border-slate-700 bg-surface-900 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-purple-400/50 hover:text-purple-300 md:self-auto"
+          >
+            <span>Abrir github.com/EnzoAvanze</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Barra de ação rápida para restaurar os repositórios padrão -->
+        <div class="reveal mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-cyan-400/20 bg-surface-900/75 px-4 py-3.5 text-xs sm:flex-row sm:items-center sm:text-sm text-slate-200">
+          <div class="flex items-start gap-3">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <p class="leading-relaxed text-slate-300">
+              Cartões configurados com os repositórios <strong class="font-semibold text-white">Leitura_Despeda-ada</strong>, <strong class="font-semibold text-white">Python_Simulador_Futebol</strong> e <strong class="font-semibold text-white">MechaWorld</strong>. Você pode editar qualquer cartão e salvar no navegador ou restaurar os projetos padrão a qualquer momento.
+            </p>
+          </div>
+
+          <button
+            id="reset-projects-btn"
+            type="button"
+            class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-cyan-400/35 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition hover:border-cyan-300 hover:bg-cyan-500/20"
+          >
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Restaurar projetos padrão</span>
+          </button>
+        </div>
+
+        <!-- Grid de Projetos -->
+        <div id="projects-grid" class="reveal mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Renderizado via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SEÇÃO DE CONTATO
+    ========================================================= -->
+    <section id="contato" class="py-16 sm:py-24 border-t border-slate-800/60">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl">
+          <span class="text-xs font-semibold uppercase tracking-widest text-cyan-400">Contato</span>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Vamos <span class="text-gradient-brand">conversar</span>?
+          </h2>
+          <p class="mt-3 text-base text-slate-400">
+            Conecte-se pelo LinkedIn ou GitHub, copie os links com um clique ou envie uma mensagem rápida pelo formulário.
+          </p>
+        </div>
+
+        <div class="reveal mt-10 grid gap-8 lg:grid-cols-12">
+          <!-- Coluna Esquerda: Links Diretos e Botões de Copiar -->
+          <div class="space-y-4 lg:col-span-5">
+            <!-- Card LinkedIn -->
+            <div class="card-glow rounded-2xl p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400 border border-sky-500/25">
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5ZM6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56ZM8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-semibold text-white">LinkedIn</h3>
+                    <p class="text-xs text-slate-400 break-all">linkedin.com/in/enzo-avanze-37a43b352</p>
+                  </div>
+                </div>
+                <a
+                  href="https://www.linkedin.com/in/enzo-avanze-37a43b352/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-lg bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-300 transition hover:bg-sky-500/25"
+                >
+                  Abrir ↗
+                </a>
+              </div>
+              <button
+                type="button"
+                data-copy="https://www.linkedin.com/in/enzo-avanze-37a43b352/"
+                data-label-default="Copiar URL do LinkedIn"
+                class="copy-btn mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-surface-900/90 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-sky-400/50 hover:text-sky-300"
+              >
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copiar URL do LinkedIn</span>
+              </button>
+            </div>
+
+            <!-- Card GitHub -->
+            <div class="card-glow rounded-2xl p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-500/15 text-purple-300 border border-purple-500/25">
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-semibold text-white">GitHub</h3>
+                    <p class="text-xs text-slate-400">github.com/EnzoAvanze</p>
+                  </div>
+                </div>
+                <a
+                  href="https://github.com/EnzoAvanze"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-lg bg-purple-500/15 px-3 py-1.5 text-xs font-semibold text-purple-300 transition hover:bg-purple-500/25"
+                >
+                  Abrir ↗
+                </a>
+              </div>
+              <button
+                type="button"
+                data-copy="https://github.com/EnzoAvanze"
+                data-label-default="Copiar URL do GitHub"
+                class="copy-btn mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-surface-900/90 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-purple-400/50 hover:text-purple-300"
+              >
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copiar URL do GitHub</span>
+              </button>
+            </div>
+
+            <!-- Card E-mail com botão de copiar -->
+            <div class="card-glow rounded-2xl p-5">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="text-sm font-semibold text-white">E-mail de Contato</h3>
+                    <p id="contact-email-display" class="truncate text-xs text-slate-400">contato.enzoavanze@exemplo.com</p>
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-copy="contato.enzoavanze@exemplo.com"
+                data-label-default="Copiar E-mail"
+                class="copy-btn mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-surface-900/90 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-300"
+              >
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copiar E-mail</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Formulário de Contato Interativo -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="card-glow rounded-3xl p-6 sm:p-8" novalidate>
+              <h3 class="text-xl font-bold text-white">Envie uma mensagem</h3>
+              <p class="mt-1 text-sm text-slate-400">
+                Preencha os campos abaixo para simular ou preparar seu contato diretamente com Enzo Avanze.
+              </p>
+
+              <div class="mt-6 grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                    Seu Nome *
+                  </label>
+                  <input
+                    id="sender-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Ex.: Mariana Silva"
+                    class="mt-2 w-full rounded-xl border border-slate-700/80 bg-surface-950/80 px-4 py-3 text-sm text-white placeholder-slate-500 transition focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25"
+                  />
+                </div>
+
+                <div>
+                  <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                    Seu E-mail *
+                  </label>
+                  <input
+                    id="sender-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="mariana@empresa.com"
+                    class="mt-2 w-full rounded-xl border border-slate-700/80 bg-surface-950/80 px-4 py-3 text-sm text-white placeholder-slate-500 transition focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25"
+                  />
+                </div>
+              </div>
+
+              <div class="mt-5">
+                <label for="sender-subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  Assunto
+                </label>
+                <input
+                  id="sender-subject"
+                  name="subject"
+                  type="text"
+                  placeholder="Oportunidade, parceria ou projeto web"
+                  class="mt-2 w-full rounded-xl border border-slate-700/80 bg-surface-950/80 px-4 py-3 text-sm text-white placeholder-slate-500 transition focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25"
+                />
+              </div>
+
+              <div class="mt-5">
+                <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  Mensagem *
+                </label>
+                <textarea
+                  id="sender-message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Conte brevemente sobre o que você gostaria de conversar..."
+                  class="mt-2 w-full rounded-xl border border-slate-700/80 bg-surface-950/80 px-4 py-3 text-sm text-white placeholder-slate-500 transition focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25"
+                ></textarea>
+              </div>
+
+              <!-- Feedback na tela (sem alert) -->
+              <div id="form-feedback" class="mt-4 hidden rounded-xl border px-4 py-3 text-sm" role="status" aria-live="polite"></div>
+
+              <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+                <span class="text-xs text-slate-500">
+                  * Campos obrigatórios
+                </span>
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 via-cyan-400 to-purple-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all hover:scale-[1.02] hover:shadow-cyan-400/35 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+                >
+                  <span>Enviar Mensagem</span>
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       6. FOOTER LIMPO
+  ========================================================= -->
+  <footer class="border-t border-slate-800/80 bg-surface-950 py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
+      <div>
+        <p class="text-sm font-medium text-slate-300">
+          © <span id="current-year">2026</span> <span class="font-semibold text-white">Enzo Avanze</span>. Todos os direitos reservados.
+        </p>
+        <p class="mt-1 text-xs text-slate-500">
+          Portfólio desenvolvido com foco em design escuro, responsividade e clareza.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a
+          href="https://www.linkedin.com/in/enzo-avanze-37a43b352/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-surface-900 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-sky-400/50 hover:text-sky-300"
+        >
+          <span>LinkedIn</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href="https://github.com/EnzoAvanze"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-surface-900 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-purple-400/50 hover:text-purple-300"
+        >
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal / Detalhes de Projeto (substitui alert nativo) -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="card-glow relative w-full max-w-xl rounded-3xl p-6 sm:p-7">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-project-badge" class="inline-block rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-300 border border-cyan-500/25">
+            Espaço do GitHub
+          </span>
+          <h3 id="modal-project-title" class="mt-3 text-2xl font-bold text-white"></h3>
+        </div>
+        <button
+          id="close-project-modal"
+          type="button"
+          aria-label="Fechar detalhes do projeto"
+          class="rounded-xl border border-slate-700 bg-surface-900 p-2 text-slate-300 transition hover:border-slate-500 hover:text-white"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="modal-project-desc" class="mt-4 text-sm leading-relaxed text-slate-300"></p>
+
+      <div class="mt-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Informações do repositório</p>
+        <ul id="modal-project-highlights" class="mt-2.5 space-y-2 text-sm text-slate-300"></ul>
+      </div>
+
+      <div id="modal-project-tags" class="mt-5 flex flex-wrap gap-2"></div>
+
+      <div class="mt-7 flex flex-wrap items-center justify-end gap-3 border-t border-slate-800/80 pt-5">
+        <button
+          id="close-project-modal-secondary"
+          type="button"
+          class="rounded-xl border border-slate-700 bg-surface-900 px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-surface-800"
+        >
+          Fechar
+        </button>
+        <a
+          id="modal-project-github"
+          href="https://github.com/EnzoAvanze"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 via-cyan-400 to-purple-500 px-4 py-2.5 text-xs font-semibold text-slate-950 transition hover:opacity-95"
+        >
+          <span>Abrir no GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast discreto para feedback de cópia -->
+  <div id="toast-notification" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 transition-all duration-300" role="status" aria-live="polite">
+    <div class="flex items-center gap-2.5 rounded-2xl border border-cyan-400/40 bg-surface-900/95 px-4 py-3 text-xs font-semibold text-cyan-200 shadow-xl backdrop-blur-xl">
+      <svg class="h-4 w-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-text">Copiado para a área de transferência!</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: INTERATIVIDADE, DADOS E ANIMAÇÕES
+  ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Atualiza o ano atual automaticamente
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // -------------------------------------------------------
+      // 3. PROJETOS DO GITHUB (REPOSITÓRIOS REAIS, EDITÁVEIS E SALVOS)
+      // -------------------------------------------------------
+      const PROJECTS_STORAGE_KEY = 'enzo_avanze_github_repos_v2';
+      const DEFAULT_GITHUB_URL = 'https://github.com/EnzoAvanze';
+
+      function createDefaultProjectSlots() {
+        return [
+          {
+            id: 'repo-leitura-despedacada',
+            slotLabel: 'Repositório #1',
+            repoName: 'Leitura_Despeda-ada',
+            language: 'Web / Leitura',
+            description: 'Projeto de leitura fragmentada e interativa publicado no GitHub por Enzo Avanze.',
+            highlights: [
+              'Repositório oficial em github.com/EnzoAvanze/Leitura_Despeda-ada',
+              'Projeto focado em experiência de leitura dinâmica e organização de conteúdo',
+              'Disponível para inspeção de código, issues e atualizações no GitHub',
+            ],
+            repoUrl: 'https://github.com/EnzoAvanze/Leitura_Despeda-ada',
+            gradient: 'from-sky-500/20 via-cyan-500/10 to-transparent',
+          },
+          {
+            id: 'repo-python-simulador-futebol',
+            slotLabel: 'Repositório #2',
+            repoName: 'Python_Simulador_Futebol',
+            language: 'Python',
+            description: 'Simulador de partidas e cenários de futebol desenvolvido em Python.',
+            highlights: [
+              'Repositório oficial em github.com/EnzoAvanze/Python_Simulador_Futebol',
+              'Lógica de simulação e modelagem esportiva construída em Python',
+              'Código-fonte aberto para testes, simulações e melhorias contínuas',
+            ],
+            repoUrl: 'https://github.com/EnzoAvanze/Python_Simulador_Futebol',
+            gradient: 'from-purple-500/20 via-sky-500/10 to-transparent',
+          },
+          {
+            id: 'repo-mechaworld',
+            slotLabel: 'Repositório #3',
+            repoName: 'MechaWorld',
+            language: 'Projeto / Universo',
+            description: 'Projeto criativo e interativo MechaWorld mantido no GitHub de Enzo Avanze.',
+            highlights: [
+              'Repositório oficial em github.com/EnzoAvanze/MechaWorld',
+              'Estrutura de projeto voltada a mecânicas, sistemas ou construção de mundo',
+              'Acompanhe commits, documentação e evolução direta no GitHub',
+            ],
+            repoUrl: 'https://github.com/EnzoAvanze/MechaWorld',
+            gradient: 'from-cyan-500/20 via-purple-500/15 to-transparent',
+          },
+        ];
+      }
+
+      function sanitizeGitHubUrl(rawUrl) {
+        const trimmed = String(rawUrl || '').trim();
+        if (!trimmed) return DEFAULT_GITHUB_URL;
+        try {
+          const parsed = new URL(trimmed);
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.toString();
+          }
+        } catch (err) {
+          try {
+            const withHttps = new URL('https://' + trimmed);
+            if (withHttps.hostname) return withHttps.toString();
+          } catch (innerErr) {
+            return DEFAULT_GITHUB_URL;
+          }
+        }
+        return DEFAULT_GITHUB_URL;
+      }
+
+      function loadProjectSlots() {
+        const defaults = createDefaultProjectSlots();
+        try {
+          const savedRaw = localStorage.getItem(PROJECTS_STORAGE_KEY);
+          if (!savedRaw) return defaults;
+          const parsed = JSON.parse(savedRaw);
+          if (!Array.isArray(parsed) || parsed.length === 0) return defaults;
+
+          return defaults.map((def, index) => {
+            const item = parsed[index] || {};
+            return {
+              ...def,
+              repoName: typeof item.repoName === 'string' && item.repoName.trim() ? item.repoName : def.repoName,
+              language: typeof item.language === 'string' ? item.language : def.language,
+              description: typeof item.description === 'string' ? item.description : def.description,
+              highlights: Array.isArray(item.highlights) && item.highlights.length > 0 ? item.highlights : def.highlights,
+              repoUrl: sanitizeGitHubUrl(item.repoUrl || def.repoUrl),
+            };
+          });
+        } catch (err) {
+          return defaults;
+        }
+      }
+
+      function saveProjectSlots() {
+        try {
+          localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(githubProjects));
+        } catch (err) {
+          // Ignora falhas de armazenamento caso localStorage esteja bloqueado
+        }
+      }
+
+      let githubProjects = loadProjectSlots();
+      let editingProjectId = null;
+
+      const projectsGrid = document.getElementById('projects-grid');
+      const resetProjectsBtn = document.getElementById('reset-projects-btn');
+      const projectModal = document.getElementById('project-modal');
+      const modalTitle = document.getElementById('modal-project-title');
+      const modalDesc = document.getElementById('modal-project-desc');
+      const modalTags = document.getElementById('modal-project-tags');
+      const modalHighlights = document.getElementById('modal-project-highlights');
+      const modalGithub = document.getElementById('modal-project-github');
+      const closeModalBtn = document.getElementById('close-project-modal');
+      const closeModalSecondaryBtn = document.getElementById('close-project-modal-secondary');
+
+      function renderProjects() {
+        if (!projectsGrid) return;
+        projectsGrid.innerHTML = '';
+
+        githubProjects.forEach((project, idx) => {
+          const article = document.createElement('article');
+          article.className = 'card-glow group flex flex-col justify-between rounded-3xl overflow-hidden';
+
+          const isEditingThis = editingProjectId === project.id;
+          const hasCustomName = Boolean(project.repoName.trim());
+          const displayTitle = hasCustomName ? project.repoName.trim() : project.slotLabel;
+          const displayDesc = project.description.trim()
+            ? project.description.trim()
+            : 'Repositório publicado no GitHub por Enzo Avanze.';
+          const cleanLink = sanitizeGitHubUrl(project.repoUrl);
+          const langText = project.language.trim() || 'GitHub';
+
+          if (isEditingThis) {
+            article.innerHTML = `
+              <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
+                  <span class="rounded-full bg-cyan-500/15 px-3 py-1 font-mono text-[11px] font-semibold text-cyan-300 border border-cyan-500/25">
+                    Editando ${escapeHtml(project.slotLabel)}
+                  </span>
+                  <span class="text-[11px] text-slate-400">Salva localmente</span>
+                </div>
+
+                <div>
+                  <label for="repo-name-${escapeAttribute(project.id)}" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                    Nome do Repositório
+                  </label>
+                  <input
+                    id="repo-name-${escapeAttribute(project.id)}"
+                    type="text"
+                    value="${escapeAttribute(project.repoName)}"
+                    placeholder="Ex.: Leitura_Despeda-ada"
+                    class="mt-1.5 w-full rounded-xl border border-slate-700 bg-surface-950 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="repo-lang-${escapeAttribute(project.id)}" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                    Linguagem / Tecnologia
+                  </label>
+                  <input
+                    id="repo-lang-${escapeAttribute(project.id)}"
+                    type="text"
+                    value="${escapeAttribute(project.language)}"
+                    placeholder="Ex.: Python, JavaScript, HTML/CSS..."
+                    class="mt-1.5 w-full rounded-xl border border-slate-700 bg-surface-950 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="repo-desc-${escapeAttribute(project.id)}" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                    Descrição do Repositório
+                  </label>
+                  <textarea
+                    id="repo-desc-${escapeAttribute(project.id)}"
+                    rows="3"
+                    placeholder="Descreva o que este repositório faz..."
+                    class="mt-1.5 w-full rounded-xl border border-slate-700 bg-surface-950 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                  >${escapeHtml(project.description)}</textarea>
+                </div>
+
+                <div>
+                  <label for="repo-url-${escapeAttribute(project.id)}" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                    Link Real no GitHub
+                  </label>
+                  <input
+                    id="repo-url-${escapeAttribute(project.id)}"
+                    type="url"
+                    value="${escapeAttribute(project.repoUrl)}"
+                    placeholder="https://github.com/EnzoAvanze/nome-do-repo"
+                    class="mt-1.5 w-full rounded-xl border border-slate-700 bg-surface-950 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-purple-400 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 border-t border-slate-800/80 px-6 py-4 bg-surface-950/60">
+                <button
+                  type="button"
+                  data-cancel-project="${escapeAttribute(project.id)}"
+                  class="cancel-project-btn rounded-xl border border-slate-700 bg-surface-900 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-surface-800"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  data-save-project="${escapeAttribute(project.id)}"
+                  class="save-project-btn inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-sky-500 via-cyan-400 to-purple-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:opacity-95"
+                >
+                  <span>Salvar cartão</span>
+                </button>
+              </div>
+            `;
+          } else {
+            article.innerHTML = `
+              <div>
+                <!-- Cabeçalho visual do repositório -->
+                <div class="relative h-36 w-full bg-gradient-to-br ${project.gradient} border-b border-slate-800/80 p-5 flex flex-col justify-between">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="rounded-full bg-surface-950/75 px-3 py-1 font-mono text-[11px] text-slate-300 border border-slate-700/60">
+                      0${idx + 1} • ${escapeHtml(project.slotLabel)}
+                    </span>
+                    <span class="rounded-full bg-surface-950/75 px-2.5 py-0.5 text-[11px] font-medium text-cyan-300 border border-cyan-500/20">
+                      ${escapeHtml(langText)}
+                    </span>
+                  </div>
+                  <h3 class="text-lg font-bold text-white transition-colors group-hover:text-cyan-300 break-words">
+                    ${escapeHtml(displayTitle)}
+                  </h3>
+                </div>
+
+                <!-- Corpo do cartão -->
+                <div class="p-6">
+                  <p class="text-sm leading-relaxed text-slate-300">
+                    ${escapeHtml(displayDesc)}
+                  </p>
+
+                  <div class="mt-4 flex items-center justify-between gap-2 rounded-xl border border-slate-800/80 bg-surface-950/60 px-3 py-2 text-xs">
+                    <span class="text-slate-500 shrink-0">GitHub:</span>
+                    <a
+                      href="${escapeAttribute(cleanLink)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="truncate font-mono text-purple-300 hover:text-purple-200 underline decoration-purple-400/35 underline-offset-4"
+                    >
+                      ${escapeHtml(cleanLink)}
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ações do cartão -->
+              <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 px-6 py-4 bg-surface-950/40">
+                <div class="flex items-center gap-3">
+                  <button
+                    type="button"
+                    data-edit-project="${escapeAttribute(project.id)}"
+                    class="edit-project-btn inline-flex items-center gap-1.5 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
+                  >
+                    <span>Editar</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-open-project="${escapeAttribute(project.id)}"
+                    class="open-project-btn inline-flex items-center gap-1 text-xs font-semibold text-slate-300 transition hover:text-white"
+                  >
+                    <span>Detalhes</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <a
+                  href="${escapeAttribute(cleanLink)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-surface-900 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-purple-400/60 hover:text-purple-300"
+                >
+                  <span>Ver no GitHub</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            `;
+          }
+
+          projectsGrid.appendChild(article);
+        });
+
+        document.querySelectorAll('.edit-project-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            editingProjectId = btn.getAttribute('data-edit-project');
+            renderProjects();
+          });
+        });
+
+        document.querySelectorAll('.cancel-project-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            editingProjectId = null;
+            renderProjects();
+          });
+        });
+
+        document.querySelectorAll('.save-project-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-save-project');
+            const target = githubProjects.find((p) => p.id === id);
+            if (!target) return;
+
+            const nameEl = document.getElementById(`repo-name-${id}`);
+            const langEl = document.getElementById(`repo-lang-${id}`);
+            const descEl = document.getElementById(`repo-desc-${id}`);
+            const urlEl = document.getElementById(`repo-url-${id}`);
+
+            const updatedName = nameEl ? nameEl.value.trim() : '';
+            const updatedLang = langEl ? langEl.value.trim() : '';
+            const updatedDesc = descEl ? descEl.value.trim() : '';
+            const updatedUrl = sanitizeGitHubUrl(urlEl ? urlEl.value : target.repoUrl);
+
+            target.repoName = updatedName;
+            target.language = updatedLang;
+            target.description = updatedDesc;
+            target.repoUrl = updatedUrl;
+            target.highlights = [
+              `Link direto: ${updatedUrl}`,
+              `Linguagem / Categoria: ${updatedLang || 'Não informada'}`,
+              'Personalização salva localmente no navegador (localStorage)',
+            ];
+
+            saveProjectSlots();
+            editingProjectId = null;
+            renderProjects();
+            showToast(`${updatedName || target.slotLabel} salvo no navegador!`);
+          });
+        });
+
+        document.querySelectorAll('.open-project-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-open-project');
+            const selected = githubProjects.find((p) => p.id === id);
+            if (selected) openProjectModal(selected);
+          });
+        });
+      }
+
+      resetProjectsBtn?.addEventListener('click', () => {
+        githubProjects = createDefaultProjectSlots();
+        editingProjectId = null;
+        saveProjectSlots();
+        renderProjects();
+        showToast('Projetos padrão restaurados (Leitura_Despeda-ada, Python_Simulador_Futebol e MechaWorld).');
+      });
+
+      function openProjectModal(project) {
+        if (!projectModal) return;
+        const hasName = Boolean(project.repoName.trim());
+        const cleanUrl = sanitizeGitHubUrl(project.repoUrl);
+
+        if (modalTitle) {
+          modalTitle.textContent = hasName ? project.repoName.trim() : project.slotLabel;
+        }
+        if (modalDesc) {
+          modalDesc.textContent = project.description.trim()
+            ? project.description.trim()
+            : 'Repositório publicado no GitHub por Enzo Avanze. Use "Editar" no cartão para personalizar os detalhes.';
+        }
+        if (modalGithub) modalGithub.href = cleanUrl;
+
+        if (modalTags) {
+          const tags = [project.slotLabel];
+          if (project.language.trim()) tags.push(project.language.trim());
+          modalTags.innerHTML = tags
+            .map(
+              (tag) =>
+                `<span class="rounded-lg border border-cyan-500/25 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">${escapeHtml(tag)}</span>`
+            )
+            .join('');
+        }
+
+        if (modalHighlights) {
+          const infoItems = Array.isArray(project.highlights) && project.highlights.length > 0
+            ? project.highlights
+            : [
+                `Repositório: ${hasName ? project.repoName.trim() : project.slotLabel}`,
+                `Linguagem: ${project.language.trim() || 'Não informada'}`,
+                `URL no GitHub: ${cleanUrl}`,
+              ];
+          modalHighlights.innerHTML = infoItems
+            .map(
+              (item) =>
+                `<li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-purple-400"></span><span>${escapeHtml(item)}</span></li>`
+            )
+            .join('');
+        }
+
+        projectModal.classList.remove('hidden');
+        projectModal.classList.add('flex');
+      }
+
+      function closeProjectModal() {
+        if (!projectModal) return;
+        projectModal.classList.add('hidden');
+        projectModal.classList.remove('flex');
+      }
+
+      closeModalBtn?.addEventListener('click', closeProjectModal);
+      closeModalSecondaryBtn?.addEventListener('click', closeProjectModal);
+      projectModal?.addEventListener('click', (e) => {
+        if (e.target === projectModal) closeProjectModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeProjectModal();
+          setMobileMenu(false);
+        }
+      });
+
+      renderProjects();
+
+      // -------------------------------------------------------
+      // 4. COPIAR URL / E-MAIL COM FEEDBACK VISUAL
+      // -------------------------------------------------------
+      const toastEl = document.getElementById('toast-notification');
+      const toastText = document.getElementById('toast-text');
+      let toastTimeout = null;
+
+      function showToast(message) {
+        if (!toastEl || !toastText) return;
+        toastText.textContent = message;
+        toastEl.classList.remove('translate-y-4', 'opacity-0');
+        toastEl.classList.add('translate-y-0', 'opacity-100');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.add('translate-y-4', 'opacity-0');
+          toastEl.classList.remove('translate-y-0', 'opacity-100');
+        }, 2800);
+      }
+
+      function copyToClipboardFallback(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(tempInput);
+        return copied;
+      }
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const textToCopy = btn.getAttribute('data-copy') || '';
+          const defaultLabel = btn.getAttribute('data-label-default') || 'Copiar';
+          let success = false;
+
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(textToCopy);
+              success = true;
+            } else {
+              success = copyToClipboardFallback(textToCopy);
+            }
+          } catch (err) {
+            success = copyToClipboardFallback(textToCopy);
+          }
+
+          if (success) {
+            const span = btn.querySelector('span');
+            if (span) span.textContent = 'Copiado com sucesso!';
+            btn.classList.add('border-emerald-400/60', 'text-emerald-300');
+            showToast(`Copiado: ${textToCopy}`);
+
+            setTimeout(() => {
+              if (span) span.textContent = defaultLabel;
+              btn.classList.remove('border-emerald-400/60', 'text-emerald-300');
+            }, 2200);
+          } else {
+            showToast('Não foi possível copiar automaticamente.');
+          }
+        });
+      });
+
+      // -------------------------------------------------------
+      // 5. FORMULÁRIO DE CONTATO INTERATIVO
+      // -------------------------------------------------------
+      const contactForm = document.getElementById('contact-form');
+      const formFeedback = document.getElementById('form-feedback');
+
+      function setFormFeedback(type, message) {
+        if (!formFeedback) return;
+        formFeedback.classList.remove(
+          'hidden',
+          'border-emerald-500/30',
+          'bg-emerald-500/10',
+          'text-emerald-200',
+          'border-rose-500/30',
+          'bg-rose-500/10',
+          'text-rose-200'
+        );
+
+        if (type === 'success') {
+          formFeedback.classList.add('border-emerald-500/30', 'bg-emerald-500/10', 'text-emerald-200');
+        } else {
+          formFeedback.classList.add('border-rose-500/30', 'bg-rose-500/10', 'text-rose-200');
+        }
+        formFeedback.textContent = message;
+      }
+
+      contactForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const nameInput = document.getElementById('sender-name');
+        const emailInput = document.getElementById('sender-email');
+        const messageInput = document.getElementById('sender-message');
+
+        const name = nameInput ? nameInput.value.trim() : '';
+        const email = emailInput ? emailInput.value.trim() : '';
+        const message = messageInput ? messageInput.value.trim() : '';
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!name || !email || !message) {
+          setFormFeedback('error', 'Por favor, preencha seu nome, e-mail e mensagem antes de enviar.');
+          return;
+        }
+
+        if (!emailRegex.test(email)) {
+          setFormFeedback('error', 'Digite um endereço de e-mail válido para que possamos responder.');
+          return;
+        }
+
+        setFormFeedback(
+          'success',
+          `Obrigado, ${name}! Sua mensagem foi registrada na tela com sucesso. Você também pode falar diretamente com Enzo Avanze pelo LinkedIn ou GitHub.`
+        );
+        contactForm.reset();
+      });
+
+      // -------------------------------------------------------
+      // 6. ANIMAÇÃO SUAVE DE REVELAÇÃO AO ROLAR (INTERSECTION OBSERVER)
+      // -------------------------------------------------------
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Funções auxiliares de escape HTML
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function escapeAttribute(value) {
+        return escapeHtml(value);
+      }
+    })();
+  </script>
+</body>
+</html>
